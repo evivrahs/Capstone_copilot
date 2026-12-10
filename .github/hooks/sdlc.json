@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "powershell": "python scripts/copilot_hook.py pre",
+        "bash": "python3 scripts/copilot_hook.py pre",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "PostToolUse": [
+      {
+        "type": "command",
+        "powershell": "python scripts/copilot_hook.py post",
+        "bash": "python3 scripts/copilot_hook.py post",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
