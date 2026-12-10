@@ -1,0 +1,93 @@
+{
+  "branch_prefix": "sdlc/",
+  "base_branch": "main",
+  "docs_root": "docs/sdlc",
+  "reports_folder": "reports",
+  "phases": [
+    {
+      "id": "requirements",
+      "number": 1,
+      "folder": "01-requirements",
+      "document": "requirements.md",
+      "agent": "requirements-analyst",
+      "skill": "requirements",
+      "write_scope": ["docs/sdlc/<STORY-ID>/01-requirements/"],
+      "required_before_remote": true
+    },
+    {
+      "id": "architecture",
+      "number": 2,
+      "folder": "02-architecture",
+      "document": "architecture.md",
+      "agent": "architect",
+      "skill": "architecture",
+      "write_scope": ["docs/sdlc/<STORY-ID>/02-architecture/"],
+      "required_before_remote": true
+    },
+    {
+      "id": "design-review",
+      "number": 3,
+      "folder": "03-design-review",
+      "document": "design-review.md",
+      "agent": "design-reviewer",
+      "skill": "design-review",
+      "reviews": "architecture",
+      "write_scope": ["docs/sdlc/<STORY-ID>/03-design-review/"],
+      "required_before_remote": true
+    },
+    {
+      "id": "implementation-plan",
+      "number": 4,
+      "folder": "04-implementation-plan",
+      "document": "implementation-plan.md",
+      "agent": "planner",
+      "skill": "implementation-planning",
+      "write_scope": ["docs/sdlc/<STORY-ID>/04-implementation-plan/"],
+      "required_before_remote": true
+    },
+    {
+      "id": "implementation",
+      "number": 5,
+      "folder": "05-implementation",
+      "document": "implementation.md",
+      "agent": "implementer",
+      "skill": "implementation",
+      "write_scope": ["docs/sdlc/<STORY-ID>/05-implementation/", "shop/"],
+      "extra_writable": ["shop/"],
+      "required_before_remote": true
+    },
+    {
+      "id": "review",
+      "number": 6,
+      "folder": "06-review",
+      "document": "code-review.md",
+      "agent": "code-reviewer",
+      "skill": "code-review",
+      "reviews": "implementation",
+      "write_scope": ["docs/sdlc/<STORY-ID>/06-review/"],
+      "required_before_remote": true
+    },
+    {
+      "id": "verify",
+      "number": 7,
+      "folder": "07-verify",
+      "document": "verification-report.md",
+      "agent": "verifier",
+      "skill": "verification",
+      "reviews": "implementation",
+      "write_scope": ["docs/sdlc/<STORY-ID>/07-verify/"],
+      "required_before_remote": true
+    },
+    {
+      "id": "pull-request",
+      "number": 8,
+      "folder": "08-pull-request",
+      "document": "pull-request.md",
+      "agent": "pr-author",
+      "skill": "pull-request",
+      "write_scope": ["docs/sdlc/<STORY-ID>/08-pull-request/"],
+      "required_before_remote": true,
+      "opens_pull_request": true
+    }
+  ]
+}
